@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+</head>
+    <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        header {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 0.75rem 2rem;
+            background-color: #4a7ba7;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 255, 255, 0.85); /* translucent background */
+            backdrop-filter: blur(8px);            /* frosted glass look */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* soft shadow below */
+            z-index: 1000;            /* ensures it stays above everything */
+            
+        }
+
+        .logo {
+            display: flex;
+             align-items: center;
+             gap: 0.5rem;
+             text-decoration: none;
+            color: inherit;
+            flex-direction: column;
+        }
+
+        .logo img,
+        .logo svg {
+             height: 50px;
+             width: auto;
+             display: block;
+        }
+
+        .logo-text {
+            font-size: 1rem;
+            font-weight: bold;
+            color: black;
+    
+        }
+
+        body {
+           background-image: url(backgroundimage5.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+       
+        .logo-container{
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 0.25rem;
+            color: inherit;
+        }
+
+
+        header.transparent {
+            background-color: transparent;
+            color: rgb(102, 100, 100);
+        }
+
+        header.transparent nav a {
+             color: white;
+             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+
+        /* For parallax scrolling effect */
+        .parallax-bg {
+             min-height: 100vh;
+             background-image: url('your-image.jpg');
+             background-size: cover;
+             background-position: center;
+             background-repeat: no-repeat;
+             background-attachment: fixed;
+        }
+
+      .hamburger-menu {
+            position: relative;
+        }
+
+        .hamburger {
+            height: 50px;
+            width: 50px;
+            margin-left: auto;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgbs(0,0,0,0.15);
+            transition: all 0.3s ease;
+            align-items: center;
+            transition: all 0.3s ease;
+
+        }
+        .hamburger:hover {
+            box-shadow: 0 2px 8px rgbs(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background-color: #333;
+            border-radius: 25px;
+            position:absolute;
+            left: 50px;
+            transform: translate( -50%);
+            transition: all 0.3s ease;
+        }
+        .hamburger span:nth-child(1) {
+            top: 14px;
+        }
+        .hamburger span:nth-child(2) {
+            top: 23px;
+        }
+        .hamburger span:nth-child(3){
+            top:32px;
+        }
+        .dropdown-menu{
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-menu ul {
+            list-style: none;
+            padding: 0.5rem 0;
+        }
+        .dropdown-menu li {
+            margin: 0;
+        }
+        .dropdown-menu a {
+            display: flex; /* Flexbox for icon and text alignment */
+            align-items: center; /* Vertically center icon and text */
+            gap: 12px; /* Space between icon and text */
+            padding: 12px 20px; /* Space inside each link */
+            text-decoration: none; /* Remove underline */
+            color: #333; /* Dark text color */
+            font-weight: 500; /* Medium weight */
+            transition: all 0.2s ease; /* Smooth hover animation */
+            border-left: 3px solid transparent;
+        }
+
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            width: 90%;
+            max-width: 360px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 1s ease-in-out;
+            align-items: center;
+            margin: 2rem auto;
+        }
+
+        .top-section  {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .top-section img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .text-content h2 {
+            font-size: 1.0rem;
+            font-weight: 400;
+            margin-bottom: 0.1rem;
+            color: #000;
+        }
+
+        .text-content p {
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .text-content{
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #3578e5;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+             background-color: #285abf;
+        }
+
+        .total-sies {
+            text-align: center;
+            margin-top: 0.8rem;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .content {
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .hero-card {
+            position: absolute;
+            top: 180px;   /* move down */
+            left: 120px;  /* move right */
+        }
+
+
+
+        @keyframes fadeIn {
+  
+        /* Starting point of the animation */
+         from {
+         opacity: 0;                 /* element is fully transparent */
+            transform: translateY(20px); /* element starts 20px lower than its final position */
+        }
+
+         /* Ending point of the animation */
+         to {
+            opacity: 1;                 /* element becomes fully visible */
+            transform: translateY(0);   /* element moves to its original position */
+        }
+         }
+
+
+        footer {
+        background-color:  rgba(217, 217, 217, 0.5); 
+         backdrop-filter: blur(10px);
+        padding: 40px 20px;
+        margin-top: auto; /* Pushes footer to bottom */
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo{
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: inherit;
+        }
+
+        .footer-links {
+        display: flex;
+         gap: 60px;
+         align-items: flex-start;
+        }
+
+         .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            }
+
+         .footer-column h4 {
+         font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #000000;
+        }
+
+        .footer-column a {
+        text-decoration: none;
+        color: #032003;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+         text-decoration: underline;
+         color: #4a7ba7;
+        }
+
+
+        /*Mobile styles*/
+        @media screen and (max-width:480px) {
+            body{
+                padding-top: 65px;
+            }
+            header{
+                padding: 0.5rem 1rem;
+                width: 100%;
+            }
+            .logo-container{
+                gap: 0.25rem;
+                flex-direction: row;
+            }
+            .logo{
+                height: 32px;
+            }
+            .logo-text{
+                font-size: 0.8rem;
+            }
+            .hamburger{
+                height: 40px;
+                width: 40px;
+            }
+            .hamburger span{
+                width: 20px;
+                height: 2px;
+            }
+            .dropdown-menu{
+                  min-width: 180px;
+            }
+            .dropdown-menu a{
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            .content{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 0;
+                min-height: calc(100vh - 65px - 100px);
+                flex-grow: 1;
+            }
+            .hero-card{
+                position: static;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: 0;
+                width: 92%;
+                padding: 1.75rem 1.5rem;
+                border-radius: 16px;
+                max-width: none;
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(8px);
+                animation: fadeIn 1s ease-in-out;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                align-items: center;
+                
+            }
+           
+           
+            .top-section{
+                gap: 1rem;
+            }
+            .top-section img {
+                width: 60px;
+                height: 60px;
+            }
+            .text-content h2{
+                font-size: 1rem;
+            }
+            .text-content p {
+                font-size: 0.95rem;
+            }
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+            .total-sies{
+                font-size: 0.9rem;
+            }
+            footer{
+                width: 100%;
+                padding: 30px 20px 30px;
+            }
+           .footer-top {
+                gap: 18px;
+                margin-bottom: 10px;
+            }
+            .footer-logo{
+                flex-direction: row;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            .footer-logo img{
+                height: 45px;
+            }
+            .footer-logo span {
+                font-size: 0.9rem;
+            }
+            .footer-links{
+                display: grid;
+                grid-template-columns: repeat(2, 1fr); /* Two equal columns */
+                gap: 35px 60px; /* Vertical gap 35px, horizontal gap 60px */
+                width: 100%;
+                max-width: 450px;
+                justify-items: start;
+                padding: 0 10px;
+            }
+            .footer-column{
+                width: 100%;
+                min-width: auto;
+            }
+            .footer-column h4 {
+               font-size: 1.05rem;
+                margin-bottom: 10px;
+                font-weight: 700;
+            }
+
+            .footer-column a{
+                font-size: 1rem;
+                display: block;
+                margin-bottom: 4px;
+            }
+
+            @media screen and (max-width: 360px) {
+            /* Adjust hero card for smaller screens */
+            .hero-card {
+                width: 95%;
+                padding: 1.25rem 1rem;
+            }
+
+            /* Slightly reduce icon size */
+            .top-section img {
+                width: 55px;
+                height: 55px;
+            }
+
+            /* Adjust text sizes */
+            .text-content h2 {
+                font-size: 0.95rem;
+            }
+
+            .text-content p {
+                font-size: 0.9rem;
+            }
+
+            /* Smaller button */
+            .btn {
+                padding: 0.7rem 1.25rem;
+                font-size: 0.95rem;
+            }
+
+            /* Footer links with less padding */
+            .footer-links {
+                padding-left: 15px;
+            }
+
+              @media screen and (max-width: 768px) {
+            /* Reduce header padding to save space on smaller screens */
+            header {
+                padding: 0.75rem 1.5rem;
+            }
+
+            /* Make logo slightly smaller for tablets */
+            .logo {
+                height: 40px;
+            }
+
+            .logo-text {
+                font-size: 0.95rem;
+            }
+
+            /* Allow hero card to take full width with reduced padding */
+            .hero-card {
+                max-width: 100%;
+                padding: 1.5rem;
+            }
+
+            /* Slightly smaller cookie icon */
+            .top-section img {
+                width: 60px;
+                height: 60px;
+            }
+
+            /* Reduce heading and paragraph sizes for better fit */
+            .text-content h2 {
+                font-size: 1rem;
+            }
+
+            .text-content p {
+                font-size: 0.95rem;
+            }
+        }
+        
+
+
+
+
+    </style>
+    <header class="transparent">
+        <div class="logo-container">
+             <img src="cookies.png" alt="cookiejarlogo" class="logo">
+             <span class="logo-text">CookieJar</span>
+  
+        </div>
+
+        <div class="hamburger-menu"></div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        
+        
+            <nav class="dropdown-menu" id="dropdownMenu">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav> 
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="hero-card">
+            <div class="top-section">
+                <img src="Cookies.2.png" alt="cookie icon">
+                <div class="text-content">
+                    <h2>Dive into exciting categories.</h2>
+                    <p>Discover new websites.</p>
+                </div>
+            </div>
+            <button class="btn">Get Started</button>
+            <div class="total-sies">0 total sites.</div>
+        </div>
+        
+    </div>
+
+
+    <footer>
+         <div class="footer-container">
+             <div class="footer-logo">
+             <img src="Cookies.3.png" alt="cookiejarlogo" class="logo">
+             <span> &copy; 2025 CookieJar.co </span>
+            </div>
+
+            <div class="footer-links">
+      <div class="footer-column">
+        <h4>Product</h4>
+        <a href="#">Add Site</a>
+        <a href="#">Discover</a>
+        <a href="#">Categories</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Support</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Sponsorship</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Follow</h4>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  
+        </div>
+    </footer>
+
+
+
+
+
+
+</html>
